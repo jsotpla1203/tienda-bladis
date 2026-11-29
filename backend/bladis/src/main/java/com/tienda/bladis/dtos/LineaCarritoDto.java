@@ -5,6 +5,8 @@ import com.tienda.bladis.enums.Plataforma;
 import java.math.BigDecimal;
 
 public class LineaCarritoDto {
+
+    private Integer videojuegoId;
     private String nombre;
     private String imagenUrl;
     private BigDecimal precioUnitario;
@@ -14,12 +16,21 @@ public class LineaCarritoDto {
     public LineaCarritoDto() {
     }
 
-    public LineaCarritoDto(String nombre, String imagenUrl, BigDecimal precioUnitario, Integer cantidad, Plataforma plataforma) {
+    public LineaCarritoDto(Integer videojuegoId, String nombre, String imagenUrl, BigDecimal precioUnitario, Integer cantidad, Plataforma plataforma) {
+        this.videojuegoId = videojuegoId;
         this.nombre = nombre;
         this.imagenUrl = imagenUrl;
         this.precioUnitario = precioUnitario;
         this.cantidad = cantidad;
         this.plataforma = plataforma;
+    }
+
+    public Integer getVideojuegoId() {
+        return videojuegoId;
+    }
+
+    public void setVideojuegoId(Integer videojuegoId) {
+        this.videojuegoId = videojuegoId;
     }
 
     public String getNombre() {

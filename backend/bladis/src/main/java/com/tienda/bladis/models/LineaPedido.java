@@ -13,6 +13,14 @@ public class LineaPedido {
     public LineaPedido() {
     }
 
+    public LineaPedido(Videojuego videojuego, String nombreProducto, BigDecimal precioUnitario, Integer cantidad, BigDecimal subtotal) {
+        this.videojuego = videojuego;
+        this.nombreProducto = nombreProducto;
+        this.precioUnitario = precioUnitario;
+        this.cantidad = cantidad;
+        this.subtotal = subtotal;
+    }
+
     public Videojuego getVideojuego() {
         return videojuego;
     }

@@ -1,11 +1,14 @@
 package com.tienda.bladis.models;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.tienda.bladis.dtos.UsuarioResumenDto;
 import com.tienda.bladis.enums.EstadoPedido;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class Pedido {
 
     private static Integer idIncrement = 1;
@@ -20,20 +23,22 @@ public class Pedido {
     private BigDecimal total;
     private List<LineaPedido> lineas;
 
+
     public Pedido() {
     }
 
-    public Pedido(String codigo, Usuario usuario, LocalDate fecha, EstadoPedido estado, String direccionEnvio, BigDecimal subtotal, BigDecimal gastoEnvio, BigDecimal total, List<LineaPedido> lineas) {
-        this.codigo = codigo;
+    public Pedido(Usuario usuario, EstadoPedido estado, String direccionEnvio, BigDecimal subtotal, BigDecimal gastoEnvio, BigDecimal total, List<LineaPedido> lineas) {
+        this.codigo = "PED-" + LocalDate.now().getYear() + "-" + String.format("%04d", idIncrement);
         this.usuario = usuario;
-        this.fecha = fecha;
+        this.fecha = LocalDate.now();
         this.estado = estado;
         this.direccionEnvio = direccionEnvio;
         this.subtotal = subtotal;
         this.gastoEnvio = gastoEnvio;
         this.total = total;
         this.lineas = lineas;
-        this.id = idIncrement++;
+        this.id = idIncrement;
+        idIncrement++;
     }
 
     public void setCodigo(String codigo) {

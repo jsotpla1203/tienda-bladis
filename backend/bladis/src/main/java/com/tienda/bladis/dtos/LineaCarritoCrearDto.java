@@ -1,6 +1,7 @@
 package com.tienda.bladis.dtos;
 
 public class LineaCarritoCrearDto {
+
     private Integer videojuegoId;
     private Integer cantidad;
 

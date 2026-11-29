@@ -65,7 +65,6 @@ public class CarritoService {
         BigDecimal faltaGratis = BigDecimal.ZERO;
 
         for (LineaCarrito linea : carrito.getLineas()) {
-
             subtotal = subtotal.add(BigDecimal.valueOf(linea.getCantidad()).multiply(linea.getVideojuego().getPrecio()));
             numArticulos += linea.getCantidad();
         }
@@ -75,6 +74,7 @@ public class CarritoService {
         } else {
             faltaGratis = envioGratis.subtract(subtotal);
         }
+
         BigDecimal total = subtotal.add(envio);
 
         return new CarritoDto(
@@ -119,6 +119,7 @@ public class CarritoService {
                 lineaCarrito.setCantidad(lineaCarritoCrearDto.getCantidad() + lineaCarrito.getCantidad());
 
                 return new LineaCarritoDto(
+                        linea.getVideojuego().getId(),
                         linea.getVideojuego().getNombre(),
                         linea.getVideojuego().getImagenUrl(),
                         linea.getVideojuego().getPrecio(),
@@ -151,6 +152,7 @@ public class CarritoService {
 
 
         return new LineaCarritoDto(
+                videojuego.getId(),
                 videojuego.getNombre(),
                 videojuego.getImagenUrl(),
                 videojuego.getPrecio(),
@@ -187,6 +189,7 @@ public class CarritoService {
         linea.setCantidad(lineaCarritoActualizarDto.getCantidad());
 
         return new LineaCarritoDto(
+                linea.getVideojuego().getId(),
                 linea.getVideojuego().getNombre(),
                 linea.getVideojuego().getImagenUrl(),
                 linea.getVideojuego().getPrecio(),
@@ -210,11 +213,13 @@ public class CarritoService {
     }
 
     public List<LineaCarritoDto> crearLineaDto() {
+
         Carrito carrito = obtenerCarrito();
         List<LineaCarritoDto> lineas = new ArrayList<>();
 
         for (LineaCarrito linea : carrito.getLineas()) {
             lineas.add(new LineaCarritoDto(
+                    linea.getVideojuego().getId(),
                     linea.getVideojuego().getNombre(),
                     linea.getVideojuego().getImagenUrl(),
                     linea.getVideojuego().getPrecio(),
