@@ -16,13 +16,6 @@ public class PedidoController {
     @Autowired
     private PedidoService pedidoService;
 
-    /*
-    @PostMapping("/pedidos")
-    public ResponseEntity<?> filtarPorEstado(@RequestParam(required = false) EstadoPedido estado) {
-        return ResponseEntity.ok(pedidoService.filtrarPorEstado(estado));
-    }
-    */
-
     @GetMapping("/pedidos")
     public ResponseEntity<?> filtarPorEstado(@RequestParam(required = false) EstadoPedido estado) {
         return ResponseEntity.ok(pedidoService.filtrarPorEstado(estado));

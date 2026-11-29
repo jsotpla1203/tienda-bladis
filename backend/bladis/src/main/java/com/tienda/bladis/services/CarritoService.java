@@ -1,7 +1,6 @@
 package com.tienda.bladis.services;
 
 import com.tienda.bladis.dtos.*;
-import com.tienda.bladis.enums.Plataforma;
 import com.tienda.bladis.exceptions.ConflictoException;
 import com.tienda.bladis.exceptions.FormatoInvalidoException;
 import com.tienda.bladis.exceptions.RecursoNoEncontradoException;
@@ -16,14 +15,14 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class CarritoService {
 
-    private final Map<String, Carrito> carritos = new ConcurrentHashMap<>();
+    private final Map<String, Carrito> carritos = new HashMap<>();
 
     @Autowired
     private UsuarioActualService usuarioActual;
