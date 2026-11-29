@@ -1,5 +1,6 @@
 package com.tienda.bladis.dtos;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.tienda.bladis.enums.EstadoPedido;
 import com.tienda.bladis.models.LineaPedido;
 import com.tienda.bladis.models.Usuario;
@@ -8,11 +9,12 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class PedidoDto {
 
     private Integer id;
     private String codigo;
-    private String usuario;
+    private UsuarioResumenDto usuario;
     private LocalDate fecha;
     private EstadoPedido estado;
     private String direccionEnvio;
@@ -24,7 +26,7 @@ public class PedidoDto {
     public PedidoDto() {
     }
 
-    public PedidoDto(Integer id, String codigo, String usuario, LocalDate fecha, EstadoPedido estado, String direccionEnvio, BigDecimal subtotal, BigDecimal gastoEnvio, BigDecimal total, List<LineaPedidoDto> lineas) {
+    public PedidoDto(Integer id, String codigo, UsuarioResumenDto usuario, LocalDate fecha, EstadoPedido estado, String direccionEnvio, BigDecimal subtotal, BigDecimal gastoEnvio, BigDecimal total, List<LineaPedidoDto> lineas) {
         this.id = id;
         this.codigo = codigo;
         this.usuario = usuario;
@@ -36,8 +38,6 @@ public class PedidoDto {
         this.total = total;
         this.lineas = lineas;
     }
-
-
 
     public Integer getId() {
         return id;
@@ -55,11 +55,11 @@ public class PedidoDto {
         this.codigo = codigo;
     }
 
-    public String getUsuario() {
+    public UsuarioResumenDto getUsuario() {
         return usuario;
     }
 
-    public void setUsuario(String usuario) {
+    public void setUsuario(UsuarioResumenDto usuario) {
         this.usuario = usuario;
     }
 

@@ -1,7 +1,6 @@
 package com.tienda.bladis.services;
 
 import com.tienda.bladis.dtos.*;
-import com.tienda.bladis.enums.Plataforma;
 import com.tienda.bladis.exceptions.ConflictoException;
 import com.tienda.bladis.exceptions.FormatoInvalidoException;
 import com.tienda.bladis.exceptions.RecursoNoEncontradoException;
@@ -16,14 +15,14 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class CarritoService {
 
-    private final Map<String, Carrito> carritos = new ConcurrentHashMap<>();
+    private final Map<String, Carrito> carritos = new HashMap<>();
 
     @Autowired
     private UsuarioActualService usuarioActual;
@@ -66,7 +65,6 @@ public class CarritoService {
         BigDecimal faltaGratis = BigDecimal.ZERO;
 
         for (LineaCarrito linea : carrito.getLineas()) {
-
             subtotal = subtotal.add(BigDecimal.valueOf(linea.getCantidad()).multiply(linea.getVideojuego().getPrecio()));
             numArticulos += linea.getCantidad();
         }
@@ -76,6 +74,7 @@ public class CarritoService {
         } else {
             faltaGratis = envioGratis.subtract(subtotal);
         }
+
         BigDecimal total = subtotal.add(envio);
 
         return new CarritoDto(
@@ -120,6 +119,7 @@ public class CarritoService {
                 lineaCarrito.setCantidad(lineaCarritoCrearDto.getCantidad() + lineaCarrito.getCantidad());
 
                 return new LineaCarritoDto(
+                        linea.getVideojuego().getId(),
                         linea.getVideojuego().getNombre(),
                         linea.getVideojuego().getImagenUrl(),
                         linea.getVideojuego().getPrecio(),
@@ -152,6 +152,7 @@ public class CarritoService {
 
 
         return new LineaCarritoDto(
+                videojuego.getId(),
                 videojuego.getNombre(),
                 videojuego.getImagenUrl(),
                 videojuego.getPrecio(),
@@ -188,6 +189,7 @@ public class CarritoService {
         linea.setCantidad(lineaCarritoActualizarDto.getCantidad());
 
         return new LineaCarritoDto(
+                linea.getVideojuego().getId(),
                 linea.getVideojuego().getNombre(),
                 linea.getVideojuego().getImagenUrl(),
                 linea.getVideojuego().getPrecio(),
@@ -211,11 +213,13 @@ public class CarritoService {
     }
 
     public List<LineaCarritoDto> crearLineaDto() {
+
         Carrito carrito = obtenerCarrito();
         List<LineaCarritoDto> lineas = new ArrayList<>();
 
         for (LineaCarrito linea : carrito.getLineas()) {
             lineas.add(new LineaCarritoDto(
+                    linea.getVideojuego().getId(),
                     linea.getVideojuego().getNombre(),
                     linea.getVideojuego().getImagenUrl(),
                     linea.getVideojuego().getPrecio(),

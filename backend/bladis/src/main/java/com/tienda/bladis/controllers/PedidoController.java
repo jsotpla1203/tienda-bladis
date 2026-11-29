@@ -1,5 +1,7 @@
 package com.tienda.bladis.controllers;
 
+import com.tienda.bladis.dtos.DireccionDto;
+import com.tienda.bladis.dtos.EstadoPedidoDto;
 import com.tienda.bladis.dtos.FiltrosPedidoDto;
 import com.tienda.bladis.enums.EstadoPedido;
 import com.tienda.bladis.services.PedidoService;
@@ -16,12 +18,10 @@ public class PedidoController {
     @Autowired
     private PedidoService pedidoService;
 
-    /*
     @PostMapping("/pedidos")
-    public ResponseEntity<?> filtarPorEstado(@RequestParam(required = false) EstadoPedido estado) {
-        return ResponseEntity.ok(pedidoService.filtrarPorEstado(estado));
+    public ResponseEntity<?> confirmarPedido(@RequestBody(required = false) DireccionDto direccion) {
+        return ResponseEntity.ok(pedidoService.confirmarPedido(direccion));
     }
-    */
 
     @GetMapping("/pedidos")
     public ResponseEntity<?> filtarPorEstado(@RequestParam(required = false) EstadoPedido estado) {
@@ -39,7 +39,7 @@ public class PedidoController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/pedidos/admin/{id}")
+    @GetMapping("/pedidos/admin")
     public ResponseEntity<?> filtrarPedidos(
             @RequestParam(required = false) EstadoPedido estado,
             @RequestParam(required = false) LocalDate desde,
@@ -54,5 +54,19 @@ public class PedidoController {
         filtros.setEmail(email);
 
         return ResponseEntity.ok(pedidoService.filtrarPedidos(filtros));
+    }
+
+    @GetMapping("/pedidos/admin/{id}")
+    public ResponseEntity<?> filtarPorIdAdmin(@PathVariable(required = false) Integer id) {
+        return ResponseEntity.ok(pedidoService.devolverPedidoAdmin(id));
+    }
+
+    @PutMapping("/pedidos/admin/{id}/estado")
+    public ResponseEntity<?> cambiarEstadoPedido(
+            @PathVariable(required = false) Integer id,
+            @RequestBody EstadoPedidoDto estado)
+    {
+        pedidoService.cambiarEstado(id, estado);
+        return ResponseEntity.ok().build();
     }
 }

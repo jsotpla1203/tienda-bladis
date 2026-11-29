@@ -1,19 +1,18 @@
 package com.tienda.bladis.services;
 
-import com.tienda.bladis.dtos.EstadoPedidoDto;
-import com.tienda.bladis.dtos.FiltrosPedidoDto;
-import com.tienda.bladis.dtos.LineaPedidoDto;
-import com.tienda.bladis.dtos.PedidoDto;
+import com.tienda.bladis.dtos.*;
+import com.tienda.bladis.enums.Direccion;
 import com.tienda.bladis.enums.EstadoPedido;
+import com.tienda.bladis.exceptions.AvisosPedidoException;
 import com.tienda.bladis.exceptions.ConflictoException;
 import com.tienda.bladis.exceptions.FormatoInvalidoException;
 import com.tienda.bladis.exceptions.RecursoNoEncontradoException;
-import com.tienda.bladis.models.LineaPedido;
-import com.tienda.bladis.models.Pedido;
-import com.tienda.bladis.models.Usuario;
+import com.tienda.bladis.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.sound.sampled.Line;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,9 +23,44 @@ public class PedidoService {
     private UsuarioActualService usuarioActualService;
 
     @Autowired
+    private CarritoService carritoService;
 
+    @Autowired
+    private VideojuegoService videojuegoService;
 
-    List<Pedido> pedidos = new ArrayList<>();
+    private List<Pedido> pedidos = new ArrayList<>();
+
+    public PedidoDto confirmarPedido(DireccionDto direccionDto) {
+
+        CarritoDto carrito = carritoService.verCarrito();
+
+        if(carrito.getLineas().size() == 0) {
+            throw new ConflictoException("Carrito vacio");
+        }
+
+        if(carrito.getAvisos().size() > 0) {
+            throw new AvisosPedidoException(carrito.getAvisos());
+        }
+
+        Usuario usuario = usuarioActualService.getUsuarioActual();
+        String direccion = direccionDto == null ? usuario.getDireccionEnvio() : direccionDto.getDireccionEnvio();
+
+        Pedido pedido = new Pedido (
+                usuario,
+                EstadoPedido.PENDIENTE,
+                direccion,
+                carrito.getSubtotal(),
+                carrito.getGastosEnvio(),
+                carrito.getTotal(),
+                devolverLineasPedido(carrito)
+        );
+
+        pedidos.add(pedido);
+
+        carritoService.vaciarCarrito();
+
+        return crearPedidoDto(pedido);
+    }
 
     public List<PedidoDto> filtrarPorEstado(EstadoPedido estado) {
 
@@ -73,6 +107,10 @@ public class PedidoService {
                         p.getUsuario().getEmail().equals(filtros.getEmail()))
                 .toList();
 
+        if(pedidosList.size() == 0) {
+            throw new RecursoNoEncontradoException("No se ha encontrado ningun pedido con esos filtros");
+        }
+
         return crearListaPedidoDto(pedidosList);
     }
 
@@ -106,16 +144,14 @@ public class PedidoService {
 
         Usuario usuario = usuarioActualService.getUsuarioActual();
 
-        Pedido pedido;
-
         for (Pedido pedidoBuscar:pedidos) {
 
             if(pedidoBuscar.getId().equals(id)) {
 
-                if(!pedidoBuscar.getUsuario().equals(usuario)) {
-                    throw new RecursoNoEncontradoException("Pedido no encontrado");
-                } else {
+                if(pedidoBuscar.getUsuario().getId().equals(usuario.getId())) {
                     return pedidoBuscar;
+                } else {
+                    throw new RecursoNoEncontradoException("Pedido no encontrado");
                 }
             }
         }
@@ -146,7 +182,7 @@ public class PedidoService {
         return new PedidoDto(
                 pedido.getId(),
                 pedido.getCodigo(),
-                pedido.getUsuario().getNombre(),
+                crearUsuarioDto(),
                 pedido.getFecha(),
                 pedido.getEstado(),
                 pedido.getDireccionEnvio(),
@@ -157,6 +193,17 @@ public class PedidoService {
         );
     }
 
+    private UsuarioResumenDto crearUsuarioDto() {
+
+        return new UsuarioResumenDto(
+                usuarioActualService.getUsuarioActual().getId(),
+                usuarioActualService.getUsuarioActual().getNombre(),
+                usuarioActualService.getUsuarioActual().getEmail(),
+                usuarioActualService.getUsuarioActual().getDireccionEnvio()
+        );
+    }
+
+
     private List<PedidoDto> crearListaPedidoDto(List<Pedido> pedidos) {
 
         List<PedidoDto> pedidosDtos = new ArrayList<>();
@@ -166,5 +213,33 @@ public class PedidoService {
         }
 
         return pedidosDtos;
+    }
+
+    private List<LineaPedido> devolverLineasPedido(CarritoDto carrito) {
+
+        List<LineaPedido> lineas = new ArrayList<>();
+
+        for(LineaCarritoDto linea:carrito.getLineas()) {
+
+            for(Videojuego videojuego:videojuegoService.videojuegos) {
+
+                if(videojuego.getId().equals(linea.getVideojuegoId())) {
+
+                    videojuego.setStock(videojuego.getStock() - linea.getCantidad());
+
+                    BigDecimal subtotal = videojuego.getPrecio().multiply(BigDecimal.valueOf(linea.getCantidad()));
+
+                    lineas.add(new LineaPedido(
+                            videojuego,
+                            videojuego.getNombre(),
+                            videojuego.getPrecio(),
+                            linea.getCantidad(),
+                            subtotal
+                    ));
+                }
+            }
+        }
+
+        return lineas;
     }
 }
