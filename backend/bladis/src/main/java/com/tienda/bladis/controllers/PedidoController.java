@@ -6,6 +6,7 @@ import com.tienda.bladis.dtos.FiltrosPedidoDto;
 import com.tienda.bladis.enums.EstadoPedido;
 import com.tienda.bladis.services.PedidoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,7 @@ public class PedidoController {
 
     @PostMapping("/pedidos")
     public ResponseEntity<?> confirmarPedido(@RequestBody(required = false) DireccionDto direccion) {
-        return ResponseEntity.ok(pedidoService.confirmarPedido(direccion));
+        return ResponseEntity.status(HttpStatus.CREATED).body(pedidoService.confirmarPedido(direccion));
     }
 
     @GetMapping("/pedidos")
@@ -39,7 +40,7 @@ public class PedidoController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/pedidos/admin")
+    @GetMapping("/admin/pedidos")
     public ResponseEntity<?> filtrarPedidos(
             @RequestParam(required = false) EstadoPedido estado,
             @RequestParam(required = false) LocalDate desde,
@@ -56,12 +57,12 @@ public class PedidoController {
         return ResponseEntity.ok(pedidoService.filtrarPedidos(filtros));
     }
 
-    @GetMapping("/pedidos/admin/{id}")
+    @GetMapping("/admin/pedidos/{id}")
     public ResponseEntity<?> filtarPorIdAdmin(@PathVariable(required = false) Integer id) {
         return ResponseEntity.ok(pedidoService.devolverPedidoAdmin(id));
     }
 
-    @PutMapping("/pedidos/admin/{id}/estado")
+    @PutMapping("/admin/pedidos/{id}/estado")
     public ResponseEntity<?> cambiarEstadoPedido(
             @PathVariable(required = false) Integer id,
             @RequestBody EstadoPedidoDto estado)

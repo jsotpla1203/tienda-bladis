@@ -43,7 +43,8 @@ public class PedidoService {
         }
 
         Usuario usuario = usuarioActualService.getUsuarioActual();
-        String direccion = direccionDto == null ? usuario.getDireccionEnvio() : direccionDto.getDireccionEnvio();
+        String direccion = direccionDto == null || direccionDto.getDireccionEnvio().trim().length() < 10
+                        ? usuario.getDireccionEnvio() : direccionDto.getDireccionEnvio();
 
         Pedido pedido = new Pedido (
                 usuario,
@@ -82,7 +83,13 @@ public class PedidoService {
         Pedido pedido = buscarPedidoCliente(id);
 
         if(pedido.getEstado().puedeCambiarA(EstadoPedido.CANCELADO)) {
+
             pedido.setEstado(EstadoPedido.CANCELADO);
+
+            for (LineaPedido linea:pedido.getLineas()) {
+                linea.getVideojuego().setStock(linea.getVideojuego().getStock()+linea.getCantidad());
+            }
+
         } else {
             throw new ConflictoException(
                     "No se puede cambiar el pedido de " + pedido.getEstado() + " a " + EstadoPedido.CANCELADO

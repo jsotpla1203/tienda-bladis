@@ -6,18 +6,15 @@ import com.tienda.bladis.dtos.VideojuegoDetalleDto;
 import com.tienda.bladis.enums.Direccion;
 import com.tienda.bladis.enums.Orden;
 import com.tienda.bladis.enums.Plataforma;
-import com.tienda.bladis.models.Videojuego;
 import com.tienda.bladis.dtos.VideojuegoFiltroDto;
 import com.tienda.bladis.services.CategoriaService;
 import com.tienda.bladis.services.VideojuegoService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api")
