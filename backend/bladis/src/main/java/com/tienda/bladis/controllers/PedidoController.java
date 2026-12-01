@@ -6,6 +6,7 @@ import com.tienda.bladis.dtos.FiltrosPedidoDto;
 import com.tienda.bladis.enums.EstadoPedido;
 import com.tienda.bladis.services.PedidoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,7 @@ public class PedidoController {
 
     @PostMapping("/pedidos")
     public ResponseEntity<?> confirmarPedido(@RequestBody(required = false) DireccionDto direccion) {
-        return ResponseEntity.ok(pedidoService.confirmarPedido(direccion));
+        return ResponseEntity.status(HttpStatus.CREATED).body(pedidoService.confirmarPedido(direccion));
     }
 
     @GetMapping("/pedidos")
