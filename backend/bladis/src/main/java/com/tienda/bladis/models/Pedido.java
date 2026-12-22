@@ -18,8 +18,8 @@ import java.util.List;
 @Table(name = "pedidos")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Pedido {
 
     @Id

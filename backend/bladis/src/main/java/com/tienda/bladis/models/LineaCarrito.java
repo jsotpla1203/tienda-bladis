@@ -1,31 +1,30 @@
 package com.tienda.bladis.models;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "lineas_carrito")
+@Setter
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
 public class LineaCarrito {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
+    @ManyToOne
+    @JoinColumn(name = "carrito_id", nullable = false)
+    private Carrito carrito;
+
+    @ManyToOne
+    @JoinColumn(name = "videojuego_id", nullable = false)
     private Videojuego videojuego;
+
+    @Column(nullable = false)
     private Integer cantidad;
-
-    public LineaCarrito() {
-    }
-
-    public LineaCarrito(Videojuego videojuego, Integer cantidad) {
-        this.videojuego = videojuego;
-        this.cantidad = cantidad;
-    }
-
-    public Videojuego getVideojuego() {
-        return videojuego;
-    }
-
-    public void setVideojuego(Videojuego videojuego) {
-        this.videojuego = videojuego;
-    }
-
-    public Integer getCantidad() {
-        return cantidad;
-    }
-
-    public void setCantidad(Integer cantidad) {
-        this.cantidad = cantidad;
-    }
 }

@@ -52,7 +52,7 @@ public class CarritoService {
     @Value("${tienda.carrito.max-unidades-por-producto:}")
     private Integer maximoUnidades;
 
-    @Value("${tienda.envio.gratis-desde:}")
+    @Value("${tienda.envio.gratis.desde:}")
     private BigDecimal envioGratis;
 
 

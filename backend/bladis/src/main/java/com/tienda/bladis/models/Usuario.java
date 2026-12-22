@@ -14,8 +14,8 @@ import java.util.List;
 @Table(name = "usuarios")
 @Getter
 @Setter
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
 public class Usuario {
 
     @Id
@@ -35,6 +35,7 @@ public class Usuario {
     private String direccionEnvio;
 
     @Column
+    @Enumerated(EnumType.STRING)
     private Rol rol;
 
     @Column(length = 20)
@@ -45,4 +46,5 @@ public class Usuario {
 
     @OneToMany(mappedBy = "usuario")
     private List<Pedido> pedidos = new ArrayList<>();
+
 }

@@ -16,8 +16,8 @@ import java.util.List;
 @Table(name = "videojuegos")
 @Getter
 @Setter
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
 public class Videojuego {
 
     @Id
