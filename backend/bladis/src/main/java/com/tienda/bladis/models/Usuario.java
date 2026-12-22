@@ -35,6 +35,7 @@ public class Usuario {
     private String direccionEnvio;
 
     @Column
+    @Enumerated(EnumType.STRING)
     private Rol rol;
 
     @Column(length = 20)
